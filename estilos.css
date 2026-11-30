@@ -98,3 +98,62 @@ button:hover {
   padding: 8px 0;
   font-size: 14px;
 }
+
+/* Celulares */
+@media (max-width: 480px) {
+  body {
+    padding: 16px 8px;
+  }
+
+  .calculadora {
+    width: 100%;
+  }
+
+  button {
+    padding: 18px 0;
+    font-size: 22px;
+  }
+}
+
+/* Modo oscuro según el dispositivo */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #14171c;
+  }
+
+  .calculadora {
+    background: #1f242c;
+    color: #eef1f5;
+  }
+
+  #pantalla {
+    background: #14171c;
+    color: #eef1f5;
+    border-color: #39414d;
+  }
+
+  button {
+    background: #323a46;
+    color: #eef1f5;
+  }
+
+  button:hover {
+    background: #3d4655;
+  }
+
+  .ancho {
+    background: #7a3b3b;
+  }
+
+  .op {
+    background: #9a6a1c;
+  }
+
+  .igual {
+    background: #3a63b5;
+  }
+
+  .historial li {
+    border-color: #39414d;
+  }
+}
