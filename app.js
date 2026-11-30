@@ -5,9 +5,27 @@ let operador = null;
 let reiniciar = false;
 
 const pantalla = document.getElementById("pantalla");
+const listaHistorial = document.getElementById("lista-historial");
+const historial = [];
+const simbolos = { "+": "+", "-": "−", "*": "×", "/": "÷", "^": "^" };
 
 function mostrar() {
   pantalla.value = actual;
+}
+
+function dibujarHistorial() {
+  listaHistorial.innerHTML = "";
+  historial.forEach(function (texto) {
+    const li = document.createElement("li");
+    li.textContent = texto;
+    listaHistorial.appendChild(li);
+  });
+}
+
+function registrar(texto) {
+  historial.unshift(texto);
+  if (historial.length > 10) historial.pop();
+  dibujarHistorial();
 }
 
 function mostrarError(mensaje) {
@@ -64,6 +82,7 @@ function calcular() {
     return;
   }
   const resultado = operar(anterior, b, operador);
+  registrar(anterior + " " + simbolos[operador] + " " + b + " = " + resultado);
   actual = String(resultado);
   operador = null;
   reiniciar = true;
@@ -77,6 +96,7 @@ function raiz() {
     return;
   }
   actual = String(Math.sqrt(n));
+  registrar("√" + n + " = " + actual);
   reiniciar = true;
   mostrar();
 }
@@ -101,4 +121,9 @@ document.querySelector(".teclas").addEventListener("click", function (e) {
   else if (tipo === "igual") calcular();
   else if (tipo === "raiz") raiz();
   else if (tipo === "limpiar") limpiar();
+});
+
+document.getElementById("borrar-historial").addEventListener("click", function () {
+  historial.length = 0;
+  dibujarHistorial();
 });

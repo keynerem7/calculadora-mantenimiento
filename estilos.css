@@ -71,3 +71,30 @@ button:hover {
   background: #4a7bd8;
   color: #ffffff;
 }
+
+.historial {
+  margin-top: 16px;
+}
+
+.historial h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.historial ul {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.historial li {
+  padding: 4px 0;
+  border-bottom: 1px solid #e3e8ef;
+}
+
+.borrar {
+  width: 100%;
+  padding: 8px 0;
+  font-size: 14px;
+}
