@@ -44,6 +44,7 @@ function operar(a, b, op) {
     case "-": return a - b;
     case "*": return a * b;
     case "/": return a / b;
+    case "^": return Math.pow(a, b);
   }
 }
 
@@ -52,6 +53,12 @@ function calcular() {
   const resultado = operar(anterior, parseFloat(actual), operador);
   actual = String(resultado);
   operador = null;
+  reiniciar = true;
+  mostrar();
+}
+
+function raiz() {
+  actual = String(Math.sqrt(parseFloat(actual)));
   reiniciar = true;
   mostrar();
 }
@@ -74,5 +81,6 @@ document.querySelector(".teclas").addEventListener("click", function (e) {
   else if (tipo === "punto") agregarPunto();
   else if (tipo === "operador") elegirOperador(valor);
   else if (tipo === "igual") calcular();
+  else if (tipo === "raiz") raiz();
   else if (tipo === "limpiar") limpiar();
 });
