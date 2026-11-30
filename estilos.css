@@ -59,6 +59,10 @@ button:hover {
   background: #f5c6c6;
 }
 
+.mitad {
+  grid-column: span 2;
+}
+
 .op {
   background: #ffd9a0;
 }
