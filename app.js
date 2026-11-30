@@ -10,6 +10,14 @@ function mostrar() {
   pantalla.value = actual;
 }
 
+function mostrarError(mensaje) {
+  actual = "0";
+  anterior = null;
+  operador = null;
+  reiniciar = true;
+  pantalla.value = mensaje;
+}
+
 function agregarDigito(d) {
   if (actual === "0" || reiniciar) {
     actual = d;
@@ -50,7 +58,12 @@ function operar(a, b, op) {
 
 function calcular() {
   if (operador === null) return;
-  const resultado = operar(anterior, parseFloat(actual), operador);
+  const b = parseFloat(actual);
+  if (operador === "/" && b === 0) {
+    mostrarError("División por cero");
+    return;
+  }
+  const resultado = operar(anterior, b, operador);
   actual = String(resultado);
   operador = null;
   reiniciar = true;
@@ -58,7 +71,12 @@ function calcular() {
 }
 
 function raiz() {
-  actual = String(Math.sqrt(parseFloat(actual)));
+  const n = parseFloat(actual);
+  if (n < 0) {
+    mostrarError("Raíz no válida");
+    return;
+  }
+  actual = String(Math.sqrt(n));
   reiniciar = true;
   mostrar();
 }
