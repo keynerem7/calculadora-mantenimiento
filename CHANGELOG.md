@@ -3,6 +3,7 @@
 ## v1.1.0
 - HU-01 (perfectivo): se agregan potencia y raíz cuadrada.
 - HU-02 (correctivo): se corrige el resultado Infinity/NaN con mensajes claros de error.
+- HU-03 (perfectivo): se agrega el historial de las últimas 10 operaciones.
 
 ## v1.0.0
 - Versión inicial: suma, resta, multiplicación, división, decimales y botón C.
