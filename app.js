@@ -7,6 +7,7 @@ let reiniciar = false;
 const pantalla = document.getElementById("pantalla");
 const listaHistorial = document.getElementById("lista-historial");
 const historial = [];
+const MAX_CARACTERES = 12;
 const simbolos = { "+": "+", "-": "−", "*": "×", "/": "÷", "^": "^" };
 
 function mostrar() {
@@ -40,7 +41,7 @@ function agregarDigito(d) {
   if (actual === "0" || reiniciar) {
     actual = d;
     reiniciar = false;
-  } else {
+  } else if (actual.length < MAX_CARACTERES) {
     actual += d;
   }
   mostrar();
@@ -51,6 +52,7 @@ function agregarPunto() {
     actual = "0";
     reiniciar = false;
   }
+  if (actual.includes(".")) return;
   actual += ".";
   mostrar();
 }
