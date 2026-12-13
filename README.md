@@ -1,14 +1,22 @@
-# Calculadora web
+## Cómo ejecutarla
 
-Calculadora sencilla hecha con HTML, CSS y JavaScript
+Descargar o clonar el repositorio y abrir `index.html` en el navegador.
 
-Para ejecutarla, deberá escargar o clonar el repositorio y abrir `index.html` en el navegador.
+## Pruebas
+
+Requiere Node.js 18 o superior.
+
+```
+npm test
+```
 
 ## Estructura
 
 - `index.html`: pantalla y teclas.
 - `estilos.css`: apariencia.
-- `app.js`: lógica de la calculadora.
+- `src/nucleo.js`: lógica de la calculadora (sin DOM).
+- `src/ui.js`: conexión entre la interfaz y la lógica.
+- `test/`: pruebas automáticas.
 - `docs/`: documentación del proyecto (historias de usuario).
 - `CHANGELOG.md`: registro de cambios por versión.
 
